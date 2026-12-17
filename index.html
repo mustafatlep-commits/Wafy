@@ -8,7 +8,10 @@
 
 .auth-gate{position:fixed;inset:0;z-index:20000;background:linear-gradient(135deg,#052b4c,#0879c9);display:grid;place-items:center;padding:18px}.auth-card{width:min(420px,100%);background:#fff;border-radius:20px;padding:25px;box-shadow:0 25px 80px #001b3866}.auth-card h2{margin:0 0 8px;color:#073b67}.auth-card p{color:#71869a;font-size:13px;line-height:1.7}.auth-card input{width:100%;padding:13px;border:1px solid #e2edf5;border-radius:10px;margin-top:7px}.auth-card label{display:block;margin:14px 0;font-size:13px}.auth-error{color:#a33;background:#fff0f0;border-radius:9px;padding:10px;font-size:12px;display:none;line-height:1.6}.auth-meta{font-size:11px;color:#71869a;margin-top:13px;line-height:1.7}
 </style></head><body>
-<div class="auth-gate" id="authGate"><div class="auth-card"><div class="brand" style="margin-bottom:18px"><div class="brandmark">W</div><div><strong style="color:#073b67">WAFY</strong><small style="color:#71869a">Cloud sign-in · 0.8 preview</small></div></div><h2>تسجيل دخول المالك</h2><p>سجّل الدخول بحسابك المسجل بالفعل في Supabase. هذه المرحلة تتحقق من الهوية ودور Super Admin فقط.</p><form id="authForm"><label>البريد الإلكتروني<input id="authEmail" type="email" autocomplete="username" required></label><label>كلمة المرور<input id="authPassword" type="password" autocomplete="current-password" required></label><button class="primary" id="authSubmit" type="submit" style="width:100%">تسجيل الدخول</button></form><div class="auth-error" id="authError"></div><div class="auth-meta">لن يتم إنشاء حساب جديد من هذه الشاشة. لا تشارك كلمة المرور أو مفاتيح سرية مع أي شخص.</div></div></div>
+<div class="auth-gate" id="authGate"><div class="auth-card"><div class="brand" style="margin-bottom:18px"><div class="brandmark">W</div><div><strong style="color:#073b67">WAFY</strong><small style="color:#71869a">Cloud sign-in · WAFY 1.0 Email Test</small></div></div><h2>تسجيل دخول المالك</h2><p>سجّل الدخول بحسابك المسجل بالفعل في Supabase. هذه المرحلة تتحقق من الهوية ودور Super Admin فقط.</p><form id="authForm"><label>البريد الإلكتروني<input id="authEmail" type="email" autocomplete="username" required></label><label>كلمة المرور<input id="authPassword" type="password" autocomplete="current-password" required></label><button class="primary" id="authSubmit" type="submit" style="width:100%">تسجيل الدخول</button></form><div class="auth-error" id="authError"></div><button type="button" class="secondary" id="customerModeBtn" style="width:100%;margin-top:12px">أنا عميل وأريد الدخول بالبريد الإلكتروني</button>
+<div id="customerOtpBox" style="display:none;margin-top:14px"><p>أدخل البريد الإلكتروني المسجل لدى المعمل. سنرسل لك رابط دخول على بريدك، بدون SMS.</p><label>البريد الإلكتروني<input id="customerEmail" type="email" autocomplete="email" placeholder="name@example.com"></label><button class="primary" id="sendCustomerOtp" type="button" style="width:100%">إرسال رابط الدخول</button><div id="customerOtpVerify" style="display:none;font-size:12px;line-height:1.7;color:#087f82;margin-top:10px">تم إرسال رابط الدخول. افتح بريدك واضغط على الرابط، وسيتم فتح بطاقة WAFY تلقائياً.</div><button class="secondary" id="backToStaffLogin" type="button" style="width:100%;margin-top:8px">العودة لدخول الإدارة</button></div>
+<div class="auth-meta">لن يتم إنشاء حساب جديد من هذه الشاشة. لا تشارك كلمة المرور أو مفاتيح سرية مع أي شخص.</div></div></div>
+<div id="customerPortal" style="display:none;position:fixed;inset:0;z-index:20001;background:#f3f8fc;overflow:auto;padding:22px"><div style="max-width:620px;margin:25px auto"><div class="panel"><div class="brand"><div class="brandmark">W</div><div><strong style="color:#073b67">WAFY</strong><small style="color:#71869a">بطاقات الولاء الخاصة بك</small></div></div><div id="customerCardsContent" style="margin-top:20px"></div><button id="customerPortalLogout" class="secondary" style="margin-top:18px">تسجيل الخروج</button></div></div></div>
 
 <div class="app"><aside class="sidebar"><div class="brand"><div class="brandmark">W</div><div><strong>WAFY</strong><small>Loyalty Rewards Platform</small></div></div><button class="tenant" id="openBusinessProfile" style="text-align:right;color:white;cursor:pointer"><span>النشاط الحالي · ملف المعمل</span><b id="tenantName">معمل الشفاء للتحاليل الطبية</b></button><nav class="nav"><button class="active" data-page="dashboard">♛ &nbsp; Super Admin</button><button data-page="admins">♙ &nbsp; المديرون المساعدون</button><button data-page="customers">♙ &nbsp; العملاء</button><button data-page="rewards">✧ &nbsp; المكافآت</button><button data-page="redemptions">▤ &nbsp; سجل الاستبدال</button><button data-page="card">▦ &nbsp; بطاقة العميل</button><button data-page="scanner">📷 &nbsp; مسح QR</button><button data-page="profile">♙ &nbsp; ملف العميل</button><button data-page="business">🏥 &nbsp; ملف المعمل</button><button data-page="settings">⚙ &nbsp; الإعدادات</button></nav><div class="sidefoot">WAFY 0.9<br>تسجيل دخول ومزامنة سحابية تجريبية</div></aside>
 <main class="main"><header class="topbar"><div><b id="topTitle">Super Admin</b><div class="sub">إدارة برنامج الولاء لمعمل الشفاء</div></div><div class="top-actions"><button class="pill" id="langBtn">EN</button><button class="avatar" id="avatarProfile" aria-label="الملف الشخصي للمعمل" title="ملف المعمل">ش</button></div></header><div class="content"><div id="cloudStatus" class="note" style="margin-bottom:14px;border-right:4px solid #d69b32">☁️ حالة السحابة: جارٍ تجهيز الاتصال...</div>
@@ -26,8 +29,8 @@
 <div class="note">يمكنك تعديل اسم ووصف وتكلفة كل مكافأة أو إنشاء مكافأة جديدة. ستظهر المكافآت الجديدة في صفحة المكافآت، وسيتم التحقق من رصيد العميل قبل الاستبدال.</div></div><div class="note">تُزامن بيانات العملاء والنقاط والمكافآت مع Supabase عند نجاح الاتصال. راقب مؤشر حالة السحابة أعلى الصفحة.</div></section>
 </div></main></div>
 <nav class="mobile-nav" aria-label="التنقل الرئيسي"><button data-page="dashboard" class="active"><span>⌂</span><span>Super Admin</span></button><button data-page="admins"><span>♙</span><span>المديرون</span></button><button data-page="customers"><span>♙</span><span>العملاء</span></button><button data-page="rewards"><span>🎁</span><span>المكافآت</span></button><button data-page="redemptions"><span>▤</span><span>الاستبدال</span></button><button data-page="scanner"><span>📷</span><span>مسح QR</span></button><button data-page="profile"><span>▣</span><span>الملف</span></button><button data-page="settings"><span>⚙</span><span>الإعدادات</span></button></nav>
-<div class="modalback" id="addModal"><div class="modal"><h3>إضافة عميل جديد</h3><label class="field">اسم العميل<input id="newName" autocomplete="name" placeholder="الاسم الكامل"></label><label class="field">رقم الهاتف<input id="newPhone" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx"></label><div class="modalactions"><button class="primary" id="saveCustomer">حفظ وإصدار البطاقة</button><button class="secondary" id="cancelAdd">إلغاء</button></div></div></div>
-<div class="modalback" id="editModal"><div class="modal"><h3>تعديل بيانات العميل</h3><input type="hidden" id="editCustomerId"><label class="field">اسم العميل<input id="editName"></label><label class="field">رقم الهاتف<input id="editPhone" inputmode="tel"></label><div class="modalactions"><button class="primary" id="saveEditCustomer">حفظ التعديلات</button><button class="secondary" id="cancelEditCustomer">إلغاء</button></div></div></div>
+<div class="modalback" id="addModal"><div class="modal"><h3>إضافة عميل جديد</h3><label class="field">اسم العميل<input id="newName" autocomplete="name" placeholder="الاسم الكامل"></label><label class="field">رقم الهاتف<input id="newPhone" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx"></label><label class="field">البريد الإلكتروني (مطلوب لتجربة دخول العميل)<input id="newEmail" type="email" autocomplete="email" placeholder="name@example.com"></label><div class="modalactions"><button class="primary" id="saveCustomer">حفظ وإصدار البطاقة</button><button class="secondary" id="cancelAdd">إلغاء</button></div></div></div>
+<div class="modalback" id="editModal"><div class="modal"><h3>تعديل بيانات العميل</h3><input type="hidden" id="editCustomerId"><label class="field">اسم العميل<input id="editName"></label><label class="field">رقم الهاتف<input id="editPhone" inputmode="tel"></label><label class="field">البريد الإلكتروني<input id="editEmail" type="email" autocomplete="email"></label><div class="modalactions"><button class="primary" id="saveEditCustomer">حفظ التعديلات</button><button class="secondary" id="cancelEditCustomer">إلغاء</button></div></div></div>
 <div class="modalback" id="pointsModal"><div class="modal"><h3 id="pointsTitle">إدارة نقاط العميل</h3><label class="field">عدد النقاط (موجب للإضافة، سالب للخصم)<input id="pointsAmount" type="number" placeholder="مثال: 50 أو -20"></label><div class="modalactions"><button class="primary" id="savePoints">تأكيد العملية</button><button class="secondary" id="cancelPoints">إلغاء</button></div></div></div>
 <div class="modalback" id="redeemModal"><div class="modal"><h3>استبدال مكافأة</h3><label class="field">اختر العميل<select id="redeemCustomer"></select></label><p id="redeemDescription" class="muted"></p><div class="modalactions"><button class="primary" id="confirmRedeem">تأكيد الاستبدال</button><button class="secondary" id="cancelRedeem">إلغاء</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -37,58 +40,52 @@
 (()=>{'use strict';
 const SUPABASE_URL='https://ivgfjxrjiqfhblnwjihr.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_kAmJEdrkHA84PXZ2on1O0A_Iaf7JvA8';
-let supabaseClient=null,currentUserId=null;
+let supabaseClient=null,currentUserId=null,currentRole=null;
 const authGate=document.getElementById('authGate');
 const authError=document.getElementById('authError');
 function showAuthError(message){authError.textContent=message;authError.style.display='block'}
 function setAuthBusy(busy){const b=document.getElementById('authSubmit');b.disabled=busy;b.textContent=busy?'جارٍ التحقق...':'تسجيل الدخول'}
+async function addLogoutButton(){
+ const top=document.querySelector('.top-actions');
+ if(top && !document.getElementById('authLogout')){const b=document.createElement('button');b.id='authLogout';b.className='pill';b.textContent='خروج';b.onclick=async()=>{await supabaseClient.auth.signOut();location.reload()};top.prepend(b)}
+}
+function renderCustomerPortal(cards){
+ const root=document.getElementById('customerPortal'),body=document.getElementById('customerCardsContent');
+ document.querySelector('.app').style.display='none';root.style.display='block';
+ if(!cards.length){body.innerHTML='<div class="empty">لا توجد بطاقة مرتبطة بهذا البريد الإلكتروني حتى الآن. اطلب من المعمل مراجعة البريد المسجل.</div>';return;}
+ body.innerHTML=cards.map((c,i)=>`<div class="panel" style="margin-top:14px"><div class="customer-card"><div><small>WAFY · LOYALTY MEMBER</small><h2>${safe(c.customer_name||'عضو WAFY')}</h2><small>${safe(c.business_name||'')}</small><h2 style="margin-top:18px">${Number(c.points_balance||0).toLocaleString('en-US')} نقطة</h2><small>رصيدك الحالي</small><div style="margin-top:8px;font-size:12px">رقم العضوية: ${safe(c.card_number||'—')}</div></div><div class="qrbox"><div id="customerQr${i}" style="width:112px;height:112px;margin:auto"></div><small style="display:block;margin-top:6px">اعرض الكود عند الزيارة</small></div></div></div>`).join('');
+ cards.forEach((c,i)=>{if(c.qr_token&&window.QRCode)new QRCode(document.getElementById('customerQr'+i),{text:c.qr_token,width:112,height:112,colorDark:'#073b67',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});});
+}
 async function verifyOwner(session){
-  if(!session){authGate.style.display='grid';return}
-  currentUserId=session.user.id;
-  const {data,error}=await supabaseClient.from('platform_admins').select('role').eq('user_id',session.user.id).maybeSingle();
-  if(error){await supabaseClient.auth.signOut();showAuthError('تعذر التحقق من صلاحيات الحساب. راجع سياسة قراءة platform_admins في Supabase. التفاصيل: '+error.message);authGate.style.display='grid';return}
-  if(!data || data.role!=='super_admin'){await supabaseClient.auth.signOut();showAuthError('هذا الحساب ليس مسجلاً كـ Super Admin. لم يتم فتح لوحة الإدارة.');authGate.style.display='grid';return}
-  authGate.style.display='none';
-  const top=document.querySelector('.top-actions');
-  if(top && !document.getElementById('authLogout')){const b=document.createElement('button');b.id='authLogout';b.className='pill';b.textContent='خروج';b.onclick=async()=>{await supabaseClient.auth.signOut();location.reload()};top.prepend(b)}
-}
-const PLATFORM_PERMISSIONS=[['businesses.view','عرض الأنشطة'],['businesses.manage','إدارة الأنشطة'],['branches.manage','إدارة الفروع'],['customers.manage','إدارة العملاء'],['rewards.manage','إدارة المكافآت'],['reports.view','عرض التقارير'],['subscriptions.manage','إدارة الاشتراكات'],['audit_logs.view','عرض سجل التدقيق']];
-let assistantRows=[];
-async function loadAssistants(){
-  const status=$('adminStatus'),select=$('assistantSelect'),editor=$('permissionEditor');
-  editor.style.display='none';status.textContent='جارٍ تحميل المديرين من Supabase...';select.innerHTML='<option value="">جارٍ التحميل...</option>';
-  if(!supabaseClient){status.textContent='الاتصال السحابي غير جاهز.';return}
-  const {data,error}=await supabaseClient.from('platform_admins').select('user_id,role').neq('role','super_admin').order('created_at',{ascending:true});
-  if(error){status.textContent='تعذر تحميل المديرين: '+error.message;select.innerHTML='<option value="">تعذر التحميل</option>';return}
-  assistantRows=data||[];select.innerHTML='<option value="">— اختر مديراً مساعداً —</option>'+assistantRows.map(a=>`<option value="${a.user_id}">${a.user_id}</option>`).join('');
-  status.textContent=assistantRows.length?'تم العثور على '+assistantRows.length+' مدير مساعد. اختر أحدهم لإدارة صلاحياته.':'لا يوجد مديرون مساعدون مسجلون حالياً. إنشاء الحسابات يتطلب دعوة آمنة أولاً.';
-}
-async function loadAssistantPermissions(){
- const id=$('assistantSelect').value,editor=$('permissionEditor'),status=$('adminStatus');
- if(!id){editor.style.display='none';return}
- status.textContent='جارٍ تحميل الصلاحيات...';
- const {data,error}=await supabaseClient.from('platform_admin_permissions').select('permission_key').eq('admin_user_id',id);
- if(error){status.textContent='تعذر قراءة الصلاحيات: '+error.message;editor.style.display='none';return}
- const granted=new Set((data||[]).map(x=>x.permission_key));
- $('permissionList').innerHTML=PLATFORM_PERMISSIONS.map(([key,label])=>`<label class="permitem"><input type="checkbox" data-permission="${key}" ${granted.has(key)?'checked':''}><span>${label}</span></label>`).join('');
- editor.style.display='block';status.textContent='الصلاحيات الحالية للحساب: '+id;
-}
-async function saveAssistantPermissions(){
- const id=$('assistantSelect').value;if(!id)return;
- const btn=$('saveAdminPermissions');btn.disabled=true;btn.textContent='جارٍ الحفظ...';
- try{
-  for(const [key] of PLATFORM_PERMISSIONS){const enabled=!!document.querySelector(`[data-permission="${key}"]`)?.checked;const {error}=await supabaseClient.rpc('set_platform_admin_permission',{p_admin_user_id:id,p_permission_key:key,p_enabled:enabled});if(error)throw error;}
-  $('adminStatus').textContent='تم حفظ صلاحيات المدير المساعد بنجاح.';
- }catch(e){$('adminStatus').textContent='لم يكتمل حفظ الصلاحيات: '+(e.message||String(e));}
- finally{btn.disabled=false;btn.textContent='حفظ الصلاحيات';}
+ const app=document.querySelector('.app');
+ if(!session){currentRole=null;authGate.style.display='grid';document.getElementById('customerPortal').style.display='none';app.style.display='';return}
+ currentUserId=session.user.id;
+ const {data:admin,error:adminError}=await supabaseClient.from('platform_admins').select('role').eq('user_id',session.user.id).maybeSingle();
+ if(adminError){showAuthError('تعذر التحقق من صلاحيات الحساب. راجع سياسات Supabase. التفاصيل: '+adminError.message);authGate.style.display='grid';return}
+ if(admin?.role==='super_admin'){
+  currentRole='super_admin';cloudBusinessId=null;authGate.style.display='none';document.getElementById('customerPortal').style.display='none';app.style.display='';
+  document.querySelectorAll('[data-page="admins"]').forEach(x=>x.style.display='none');
+  await addLogoutButton();if(typeof initCloudData==='function')initCloudData();return;
+ }
+ const membership=await supabaseClient.rpc('wafy_my_business');
+ if(!membership.error&&membership.data?.length){
+  currentRole='business_owner';cloudBusinessId=membership.data[0].business_id;authGate.style.display='none';document.getElementById('customerPortal').style.display='none';app.style.display='';
+  document.querySelectorAll('[data-page="admins"]').forEach(x=>x.style.display='none');
+  document.querySelectorAll('[data-page="dashboard"]').forEach(x=>{x.innerHTML=x.closest('.mobile-nav')?'<span>⌂</span><span>لوحة المعمل</span>':'لوحة المعمل'});
+  await addLogoutButton();if(typeof initCloudData==='function')initCloudData();return;
+ }
+ const cards=await supabaseClient.rpc('wafy_my_cards');
+ if(!cards.error&&Array.isArray(cards.data)&&cards.data.length){currentRole='customer';authGate.style.display='none';renderCustomerPortal(cards.data);return;}
+ currentRole=null;await supabaseClient.auth.signOut();authGate.style.display='grid';app.style.display='';
+ showAuthError('تم تسجيل الدخول بالبريد، لكن لا توجد بطاقة مرتبطة به. تأكد أن نفس البريد الإلكتروني مسجل لدى المعمل. '+(cards.error?'التفاصيل: '+cards.error.message:''));
 }
 async function initCloudAuth(){
-  if(!window.supabase?.createClient){showAuthError('تعذر تحميل مكتبة الاتصال. تأكد من اتصال الإنترنت ثم أعد تحميل الصفحة.');return}
-  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-  const {data:{session},error}=await supabaseClient.auth.getSession();
-  if(error){showAuthError(error.message);return}
-  await verifyOwner(session);
-  supabaseClient.auth.onAuthStateChange((_event,nextSession)=>{setTimeout(()=>verifyOwner(nextSession),0)});
+ if(!window.supabase?.createClient){showAuthError('تعذر تحميل مكتبة الاتصال. تأكد من اتصال الإنترنت ثم أعد تحميل الصفحة.');return}
+ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ const {data:{session},error}=await supabaseClient.auth.getSession();
+ if(error){showAuthError(error.message);return}
+ await verifyOwner(session);
+ supabaseClient.auth.onAuthStateChange((_event,nextSession)=>{setTimeout(()=>verifyOwner(nextSession),0)});
 }
 document.getElementById('authForm').addEventListener('submit',async e=>{
   e.preventDefault();authError.style.display='none';setAuthBusy(true);
@@ -97,6 +94,12 @@ document.getElementById('authForm').addEventListener('submit',async e=>{
   if(error){showAuthError('فشل تسجيل الدخول: '+error.message);setAuthBusy(false);return}
   await verifyOwner(data.session);setAuthBusy(false);
 });
+
+function normalizeEgyptPhone(value){let p=String(value||'').replace(/[^0-9+]/g,'');if(p.startsWith('0'))p='+2'+p;if(p.startsWith('20')&&!p.startsWith('+'))p='+'+p;return p;}
+document.getElementById('customerModeBtn').addEventListener('click',()=>{document.getElementById('authForm').style.display='none';document.getElementById('customerOtpBox').style.display='block';document.getElementById('customerModeBtn').style.display='none';document.querySelector('.auth-card h2').textContent='دخول العميل'});
+document.getElementById('backToStaffLogin').addEventListener('click',()=>{document.getElementById('authForm').style.display='block';document.getElementById('customerOtpBox').style.display='none';document.getElementById('customerModeBtn').style.display='block';document.querySelector('.auth-card h2').textContent='تسجيل دخول المالك'});
+document.getElementById('sendCustomerOtp').addEventListener('click',async()=>{const email=document.getElementById('customerEmail').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showAuthError('اكتب بريدًا إلكترونيًا صحيحًا.');return}if(!supabaseClient){showAuthError('الاتصال غير جاهز. أعد تحميل الصفحة.');return}const b=document.getElementById('sendCustomerOtp');b.disabled=true;b.textContent='جارٍ إرسال الرابط...';try{const {error}=await supabaseClient.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin+window.location.pathname}});if(error)throw error;document.getElementById('customerOtpVerify').style.display='block';showAuthError('تم إرسال رابط الدخول. افتح بريدك الإلكتروني واضغط عليه.');}catch(e){showAuthError('تعذر إرسال رابط البريد: '+(e.message||e));}finally{b.disabled=false;b.textContent='إعادة إرسال رابط الدخول';}});
+document.getElementById('customerPortalLogout').addEventListener('click',async()=>{await supabaseClient.auth.signOut();location.reload()});
 initCloudAuth();
 const $=id=>document.getElementById(id);const STORE='wafy_mvp_v2';let state;try{state=JSON.parse(localStorage.getItem(STORE)||'null')}catch(e){state=null}if(!state)state={customers:[],redeems:0,business:'معمل الشفاء للتحاليل الطبية',rate:10,min:100};if(!state.businessProfile)state.businessProfile={name:state.business||'معمل الشفاء للتحاليل الطبية',type:'معمل تحاليل طبية',phone:'',email:'',address:'',description:''};
 if(!Array.isArray(state.rewards))state.rewards=[{id:'r1',name:'خصم 5% على خدمة مؤهلة',cost:100,desc:'خصم وفق سياسة المعمل'},{id:'r2',name:'مكافأة العضو',cost:250,desc:'ميزة يحددها النشاط'},{id:'r3',name:'خصم 10% على خدمة مؤهلة',cost:500,desc:'عند استيفاء شروط الاستبدال'}];
@@ -105,17 +108,17 @@ let cloudBusinessId=null,cloudSyncBusy=false,cloudPointCache={},cloudRewardIds={
 function setCloudStatus(msg,ok=false){const el=document.getElementById('cloudStatus');if(el){el.textContent='☁️ حالة السحابة: '+msg;el.style.borderRightColor=ok?'#23966b':'#d69b32'}}
 function persist(){localStorage.setItem(STORE,JSON.stringify(state));render();if(supabaseClient&&cloudBusinessId)syncCloudState().catch(e=>setCloudStatus('تعذر الحفظ: '+(e.message||e),false))}
 async function ensureCloudBusiness(){
+ if(currentRole==='business_owner'&&cloudBusinessId)return;
  const name=(state.businessProfile?.name||state.business||'معمل الشفاء للتحاليل الطبية').trim();
- let q=await supabaseClient.from('businesses').select('id,name').eq('name',name).limit(1).maybeSingle();
+ const q=await supabaseClient.from('businesses').select('id,name').eq('name',name).limit(1).maybeSingle();
  if(q.error)throw q.error;
- if(q.data){cloudBusinessId=q.data.id;return}
- const ins=await supabaseClient.from('businesses').insert({name,category:'lab',status:'active',phone:state.businessProfile?.phone||null,email:state.businessProfile?.email||null,address:state.businessProfile?.address||null}).select('id').single();
- if(ins.error)throw ins.error;cloudBusinessId=ins.data.id;
+ if(!q.data)throw new Error('لم يتم العثور على النشاط المسجل. لن ننشئ نشاطاً جديداً تلقائياً.');
+ cloudBusinessId=q.data.id;
 }
 async function loadCloudState(){
  setCloudStatus('جارٍ تحميل بيانات النشاط...');
  const [cr,lr,rr,rd]=await Promise.all([
-  supabaseClient.from('customers').select('id,full_name,phone,created_at').eq('business_id',cloudBusinessId).order('created_at',{ascending:true}),
+  supabaseClient.from('customers').select('id,full_name,phone,email,created_at').eq('business_id',cloudBusinessId).order('created_at',{ascending:true}),
   supabaseClient.from('loyalty_accounts').select('id,customer_id,points_balance,card_number,qr_token').eq('business_id',cloudBusinessId),
   supabaseClient.from('rewards').select('id,name,description,points_required,is_active').eq('business_id',cloudBusinessId).eq('is_active',true),
   supabaseClient.from('reward_redemptions').select('id,loyalty_account_id,reward_id,status,created_by,created_at,points_spent').eq('business_id',cloudBusinessId).order('created_at',{ascending:false})
@@ -124,7 +127,7 @@ async function loadCloudState(){
  redemptionHistory=rd.data||[];state.redeems=redemptionHistory.filter(x=>x.status==='approved'||x.status==='pending').length;
  const accountByCustomer=new Map((lr.data||[]).map(a=>[a.customer_id,a]));
  if((cr.data||[]).length){
-  const local=state.customers||[];const cloud=cr.data.map(x=>{const a=accountByCustomer.get(x.id);const card=(a&&a.card_number)||('WFY-'+String(x.id).replace(/-/g,'').slice(0,8).toUpperCase());return {id:card,cloudId:x.id,loyaltyAccountId:a?.id||null,name:x.full_name,phone:x.phone||'',points:a?.points_balance||0,qrToken:a?.qr_token||null,created:x.created_at}});
+  const local=state.customers||[];const cloud=cr.data.map(x=>{const a=accountByCustomer.get(x.id);const card=(a&&a.card_number)||('WFY-'+String(x.id).replace(/-/g,'').slice(0,8).toUpperCase());return {id:card,cloudId:x.id,loyaltyAccountId:a?.id||null,name:x.full_name,phone:x.phone||'',email:x.email||'',points:a?.points_balance||0,qrToken:a?.qr_token||null,created:x.created_at}});
   const cloudPhones=new Set(cloud.map(c=>c.phone).filter(Boolean));const cloudIds=new Set(cloud.map(c=>c.id));state.customers=[...cloud,...local.filter(c=>!cloudIds.has(c.id)&&(!c.phone||!cloudPhones.has(c.phone)))];
   cloudPointCache={};cloud.forEach(c=>cloudPointCache[c.id]=c.points);
  }
@@ -135,19 +138,17 @@ async function syncCloudState(recordPointChanges=true){
  if(cloudSyncBusy||!cloudBusinessId)return;cloudSyncBusy=true;
  try{
   const bp=state.businessProfile||{};const bu=await supabaseClient.from('businesses').update({name:bp.name||state.business,category:'lab',phone:bp.phone||null,email:bp.email||null,address:bp.address||null}).eq('id',cloudBusinessId);if(bu.error)throw bu.error;
-  const existing=await supabaseClient.from('customers').select('id,full_name,phone').eq('business_id',cloudBusinessId);if(existing.error)throw existing.error;
+  const existing=await supabaseClient.from('customers').select('id,full_name,phone,email').eq('business_id',cloudBusinessId);if(existing.error)throw existing.error;
   const byPhone=new Map((existing.data||[]).filter(x=>x.phone).map(x=>[x.phone,x]));
   for(const c of state.customers){
    let remote=c.cloudId?{id:c.cloudId}:byPhone.get(c.phone);
-   if(remote){const up=await supabaseClient.from('customers').update({full_name:c.name,phone:c.phone||null}).eq('id',remote.id).select('id').single();if(up.error)throw up.error;c.cloudId=up.data.id;}
-   else{const ins=await supabaseClient.from('customers').insert({business_id:cloudBusinessId,full_name:c.name,phone:c.phone||null}).select('id').single();if(ins.error)throw ins.error;c.cloudId=ins.data.id;}
-   const la0=await supabaseClient.from('loyalty_accounts').select('id,points_balance,card_number').eq('business_id',cloudBusinessId).eq('customer_id',c.cloudId).limit(1).maybeSingle();if(la0.error)throw la0.error;
-   const old=cloudPointCache[c.id];let account;
-   if(la0.data){const upd=await supabaseClient.from('loyalty_accounts').update({points_balance:c.points,card_number:c.id}).eq('id',la0.data.id).select('id').single();if(upd.error)throw upd.error;account={id:upd.data.id};}
-   else{const ins=await supabaseClient.from('loyalty_accounts').insert({business_id:cloudBusinessId,customer_id:c.cloudId,points_balance:c.points,card_number:c.id}).select('id').single();if(ins.error)throw ins.error;account={id:ins.data.id};}
-   c.loyaltyAccountId=account.id;
-   if(recordPointChanges&&old!==undefined&&old!==c.points){const delta=c.points-old;const tx=await supabaseClient.from('point_transactions').insert({business_id:cloudBusinessId,loyalty_account_id:account.id,transaction_type:'adjustment',points:Math.abs(delta),description:delta>0?'إضافة نقاط من واجهة WAFY':'خصم نقاط من واجهة WAFY'});if(tx.error)throw tx.error;}
-   cloudPointCache[c.id]=c.points;
+   if(remote){const up=await supabaseClient.from('customers').update({full_name:c.name,phone:c.phone||null,email:c.email||null}).eq('id',remote.id).select('id').single();if(up.error)throw up.error;c.cloudId=up.data.id;}
+   else{const ins=await supabaseClient.from('customers').insert({business_id:cloudBusinessId,full_name:c.name,phone:c.phone||null,email:c.email||null}).select('id').single();if(ins.error)throw ins.error;c.cloudId=ins.data.id;}
+   const la0=await supabaseClient.from('loyalty_accounts').select('id,points_balance,card_number,qr_token').eq('business_id',cloudBusinessId).eq('customer_id',c.cloudId).limit(1).maybeSingle();if(la0.error)throw la0.error;
+   let account;
+   if(la0.data){account={id:la0.data.id};c.points=Number(la0.data.points_balance||0);c.qrToken=la0.data.qr_token||null;}
+   else{const ins=await supabaseClient.from('loyalty_accounts').insert({business_id:cloudBusinessId,customer_id:c.cloudId,points_balance:0,card_number:c.id}).select('id,points_balance,qr_token').single();if(ins.error)throw ins.error;account={id:ins.data.id};c.points=0;c.qrToken=ins.data.qr_token||null;}
+   c.loyaltyAccountId=account.id;cloudPointCache[c.id]=c.points;
   }
   const keep=[];
   for(const r of state.rewards){
@@ -162,14 +163,14 @@ async function syncCloudState(recordPointChanges=true){
 }
 async function initCloudData(){
  if(!supabaseClient)return;const {data:{session}}=await supabaseClient.auth.getSession();if(!session)return;
- try{await ensureCloudBusiness();await loadCloudState();await syncCloudState();}
+ try{await ensureCloudBusiness();await loadCloudState();}
  catch(e){setCloudStatus('لم يكتمل الربط: '+(e.message||String(e))+' — لم نحذف بيانات هذا الجهاز.',false)}
 }
 
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('topTitle').textContent=({dashboard:'Super Admin',customers:'إدارة العملاء',rewards:'المكافآت والعروض',redemptions:'سجل استبدال المكافآت',card:'بطاقة العميل',scanner:'مسح QR',settings:'إعدادات النشاط',profile:'ملف العميل',business:'ملف المعمل',admins:'إدارة المديرين المساعدين'})[name]||name;if(name==='redemptions')loadRedemptions();}
 function openModal(id){$(id).classList.add('show')}function closeModal(id){$(id).classList.remove('show')}
-function addCustomer(){const name=$('newName').value.trim(),phone=$('newPhone').value.trim();if(!name||!phone){alert('من فضلك أدخل اسم العميل ورقم الهاتف.');return}if(!/^[+0-9\s-]{8,18}$/.test(phone)){alert('رقم الهاتف غير صحيح.');return}if(state.customers.some(c=>c.phone===phone)){alert('رقم الهاتف مسجل بالفعل.');return}const next=1001+state.customers.reduce((m,c)=>Math.max(m,Number(c.id.slice(4))||1000),1000)-1000;const c={id:'WFY-'+next,name,phone,points:0,created:new Date().toISOString()};state.customers.push(c);$('newName').value='';$('newPhone').value='';closeModal('addModal');persist();showPage('card');$('cardCustomer').value=c.id;renderCard();alert('تم تسجيل العميل وإصدار بطاقة العضوية التجريبية بنجاح.')}
+function addCustomer(){const name=$('newName').value.trim(),phone=$('newPhone').value.trim(),email=$('newEmail').value.trim().toLowerCase();if(!name||!phone||!email){alert('أدخل اسم العميل ورقم الهاتف والبريد الإلكتروني. البريد مطلوب لتجربة دخول العميل.');return}if(!/^[+0-9\s-]{8,18}$/.test(phone)){alert('رقم الهاتف غير صحيح.');return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('البريد الإلكتروني غير صحيح.');return}if(state.customers.some(c=>c.phone===phone||c.email===email)){alert('رقم الهاتف أو البريد الإلكتروني مسجل بالفعل.');return}const next=1001+state.customers.reduce((m,c)=>Math.max(m,Number(c.id.slice(4))||1000),1000)-1000;const c={id:'WFY-'+next,name,phone,email,points:0,created:new Date().toISOString()};state.customers.push(c);$('newName').value='';$('newPhone').value='';$('newEmail').value='';closeModal('addModal');persist();showPage('card');$('cardCustomer').value=c.id;renderCard();alert('تم تسجيل العميل وإصدار بطاقة العضوية التجريبية بنجاح.')}
 function render(){const total=state.customers.reduce((n,c)=>n+c.points,0);$('tenantName').textContent=state.business;$('statCustomers').textContent=state.customers.length;$('statPoints').textContent=total.toLocaleString('en-US');$('statRedeems').textContent=state.redeems;$('statRewards').textContent=getRewards().length;
 const q=($('customerSearch').value||'').trim().toLowerCase();const list=state.customers.filter(c=>(c.name+' '+c.phone+' '+c.id).toLowerCase().includes(q));$('customerRows').innerHTML=list.length?list.map(c=>`<tr><td><b>${safe(c.name)}</b><div class="muted">${c.id}</div></td><td>${safe(c.phone)}</td><td><b>${c.points.toLocaleString('en-US')}</b></td><td><span class="tag">عضو نشط</span></td><td><button class="secondary" data-points="${c.id}">إدارة النقاط</button> <button class="secondary" data-card="${c.id}">البطاقة</button> <button class="secondary" data-profile="${c.id}">الملف</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">لا يوجد عملاء حتى الآن. اضغط «إضافة عميل» للبدء.</td></tr>';
 const opts=state.customers.map(c=>`<option value="${c.id}">${safe(c.name)} – ${c.id}</option>`).join('');$('cardCustomer').innerHTML=opts||'<option value="">لا يوجد عملاء</option>';$('redeemCustomer').innerHTML=opts||'<option value="">لا يوجد عملاء</option>';if(state.customers.length&&!state.customers.some(c=>c.id===$('cardCustomer').value))$('cardCustomer').value=state.customers[0].id;renderCard();$('recentCustomers').innerHTML=state.customers.slice(-4).reverse().map(c=>`<button class="activityrow" data-recent-profile="${c.id}" style="border:0;background:transparent;text-align:right;width:100%;cursor:pointer"><div class="dot">${safe(c.name.slice(0,1))}</div><div><b>${safe(c.name)}</b><small>${safe(c.phone)} · ${c.points} نقطة</small></div></button>`).join('')||'<div class="empty">لم يتم تسجيل عملاء بعد.</div>';
@@ -201,10 +202,10 @@ async function stopQrScanner(){if(qrScanner){try{if(qrScanner.isScanning)await q
 async function lookupQrToken(token){const out=$('scanResult');if(!supabaseClient||!cloudBusinessId){out.textContent='اتصال السحابة غير متاح.';return}out.textContent='جارٍ التحقق من البطاقة...';try{const {data,error}=await supabaseClient.from('loyalty_accounts').select('id,customer_id,points_balance,card_number,customers(full_name,phone)').eq('business_id',cloudBusinessId).eq('qr_token',token).single();if(error)throw error;if(!data)throw new Error('البطاقة غير موجودة');const c=data.customers||{};out.innerHTML='<b>تم التحقق من بطاقة WAFY</b><br>الاسم: '+safe(c.full_name||'—')+'<br>الهاتف: '+safe(c.phone||'—')+'<br>الرصيد: <b>'+Number(data.points_balance||0).toLocaleString('en-US')+' نقطة</b><br><span class="muted">رقم العضوية: '+safe(data.card_number||'—')+'</span>'}catch(e){out.textContent='لم يتم العثور على بطاقة صالحة أو لا تملك صلاحية قراءتها: '+(e.message||e)}}
 function renderProfile(){const c=state.customers.find(x=>x.id===activeProfileId);if(!c){$('profileContent').innerHTML='<div class="empty">اختر عميلاً من صفحة العملاء لعرض ملفه الشخصي.</div>';return}$('profileContent').innerHTML=`<div class="customer-card"><div><small>WAFY · LOYALTY MEMBER</small><h2>${safe(c.name)}</h2><small>رقم العضوية: ${safe(c.id)}</small><h2 style="margin-top:18px">${c.points.toLocaleString('en-US')} نقطة</h2><small>رصيد النقاط الحالي</small></div><div class="qrbox"><div style="font-size:28px">▦</div><div class="qrpattern">${safe(c.id)}</div></div></div><div class="profile-grid" style="margin-top:14px"><div class="stat"><div class="label">رقم الهاتف</div><div style="font-weight:bold;margin-top:8px">${safe(c.phone)}</div></div><div class="stat"><div class="label">تاريخ التسجيل</div><div style="font-weight:bold;margin-top:8px">${new Date(c.created).toLocaleDateString('ar-EG')}</div></div></div><div class="profile-actions"><button class="primary" id="profilePoints">إدارة النقاط</button><button class="secondary" id="profileCard">عرض البطاقة</button><button class="secondary" id="profileEdit">تعديل البيانات</button></div>`;$('profilePoints').onclick=()=>openPoints(c.id);$('profileCard').onclick=()=>{showPage('card');$('cardCustomer').value=c.id;renderCard()};$('profileEdit').onclick=()=>openEditCustomer(c.id)}
 function openProfile(id){activeProfileId=id;renderProfile();showPage('profile')}
-function openEditCustomer(id){const c=state.customers.find(x=>x.id===id);if(!c)return;$('editName').value=c.name;$('editPhone').value=c.phone;$('editCustomerId').value=c.id;openModal('editModal')}
-function saveEditCustomer(){const c=state.customers.find(x=>x.id===$('editCustomerId').value);if(!c)return;const name=$('editName').value.trim(),phone=$('editPhone').value.trim();if(!name||!phone||!/^[+0-9\s-]{8,18}$/.test(phone)){alert('راجع الاسم ورقم الهاتف.');return}if(state.customers.some(x=>x.id!==c.id&&x.phone===phone)){alert('رقم الهاتف مستخدم لعميل آخر.');return}c.name=name;c.phone=phone;closeModal('editModal');persist();renderProfile();alert('تم تحديث بيانات العميل.')}
+function openEditCustomer(id){const c=state.customers.find(x=>x.id===id);if(!c)return;$('editName').value=c.name;$('editPhone').value=c.phone;$('editEmail').value=c.email||'';$('editCustomerId').value=c.id;openModal('editModal')}
+function saveEditCustomer(){const c=state.customers.find(x=>x.id===$('editCustomerId').value);if(!c)return;const name=$('editName').value.trim(),phone=$('editPhone').value.trim(),email=$('editEmail').value.trim().toLowerCase();if(!name||!phone||!email||!/^[+0-9\s-]{8,18}$/.test(phone)||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('راجع الاسم ورقم الهاتف والبريد الإلكتروني.');return}if(state.customers.some(x=>x.id!==c.id&&(x.phone===phone||x.email===email))){alert('رقم الهاتف أو البريد الإلكتروني مستخدم لعميل آخر.');return}c.name=name;c.phone=phone;c.email=email;closeModal('editModal');persist();renderProfile();alert('تم تحديث بيانات العميل.')}
 function openPoints(id){activePointsId=id;const c=state.customers.find(x=>x.id===id);if(!c)return;$('pointsTitle').textContent='إدارة نقاط: '+c.name;$('pointsAmount').value='';openModal('pointsModal')}
-function savePoints(){const c=state.customers.find(x=>x.id===activePointsId),n=Number($('pointsAmount').value);if(!c||!Number.isInteger(n)||n===0){alert('أدخل عدداً صحيحاً غير صفر.');return}if(c.points+n<0){alert('رصيد العميل غير كافٍ للخصم.');return}c.points+=n;closeModal('pointsModal');persist();if(activeProfileId)renderProfile();alert('تم تحديث رصيد النقاط بنجاح.')}
+async function savePoints(){const c=state.customers.find(x=>x.id===activePointsId),n=Number($('pointsAmount').value);if(!c||!Number.isInteger(n)||n===0){alert('أدخل عدداً صحيحاً غير صفر.');return}if(!supabaseClient||!cloudBusinessId){alert('الاتصال السحابي غير جاهز.');return}try{if(!c.loyaltyAccountId){await syncCloudState();}if(!c.loyaltyAccountId)throw new Error('لم يتم تجهيز حساب الولاء للعميل بعد.');const {data,error}=await supabaseClient.rpc('wafy_adjust_points',{p_business_id:cloudBusinessId,p_loyalty_account_id:c.loyaltyAccountId,p_points:n,p_description:n>0?'إضافة نقاط بواسطة إدارة النشاط':'خصم نقاط بواسطة إدارة النشاط'});if(error)throw error;const result=Array.isArray(data)?data[0]:data;if(!result?.success)throw new Error('لم يؤكد الخادم العملية.');c.points=Number(result.new_balance);closeModal('pointsModal');localStorage.setItem(STORE,JSON.stringify(state));render();if(activeProfileId)renderProfile();alert('تم تحديث رصيد النقاط بنجاح. الرصيد الجديد: '+c.points);}catch(e){alert('لم يتم تعديل الرصيد: '+(e.message||e));}}
 function openRedeem(id){activeReward=getRewards().find(r=>r.id===id);if(!activeReward)return;$('redeemDescription').textContent=activeReward.name+' – التكلفة '+activeReward.cost+' نقطة';openModal('redeemModal')}
 let redeemBusy=false;
 async function confirmRedeem(){
