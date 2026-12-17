@@ -1,0 +1,2 @@
+# Wafy
+WAFY Loyalty Platform
